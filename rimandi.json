@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{% assign voci = site.data.rimandi %}{% for r in voci %}{% assign x = r[1] %}{"t":{{ x.titolo | jsonify }},"u":{{ x.link | jsonify }},"o":{{ x.testata | jsonify }},"d":"{{ x.data | date: '%Y-%m-%d' }}"}{% unless forloop.last %},{% endunless %}{% endfor %}]

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Scrivi · Riccardo Rizzo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{width:auto}
+.panel h2{font-size:30px}
+.steps{background:var(--navy);color:var(--butter);border-radius:16px;padding:22px 24px;border:2px solid var(--ink)}
+.steps h3{font-size:22px;margin-bottom:8px}
+.steps ol{padding-left:20px;margin:0}
+.steps li{margin:8px 0}
+.steps a{color:var(--teal)}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.ok{color:var(--green);font-weight:600;font-size:14px;min-height:1.2em;margin-top:10px}
+@media(max-width:860px){.desk{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="../">Riccardo Rizzo</a>
+  <div class="links"><a href="../">Torna al sito</a></div>
+</nav>
+<main class="band"><div class="wrap">
+  <div class="sec-h"><h2>Area autore</h2></div>
+  <div class="tabs" role="tablist"><button class="chip" id="tA" aria-pressed="true">Nuovo articolo</button><button class="chip" id="tL" aria-pressed="false">Nuovo rimando</button></div>
+  <div class="desk">
+    <div>
+      <form class="panel" id="fA">
+        <h2>Nuovo articolo</h2>
+        <label for="aT">Titolo</label><input id="aT" required maxlength="200">
+        <div class="row">
+          <div><label for="aE">Sommario</label><input id="aE" maxlength="280" placeholder="Una o due righe per la scheda"></div>
+          <div><label for="aD">Data</label><input id="aD" type="date" required></div>
+        </div>
+        <label for="aB">Testo</label><textarea id="aB" required></textarea>
+        <div class="hint">Riga vuota = nuovo paragrafo · ## Titoletto · &gt; Citazione · **grassetto** · *corsivo* · [testo](https://link)</div>
+        <div class="err" id="aErr"></div><div class="ok" id="aOk"></div>
+        <div class="acts"><button type="button" class="btn w s sp" id="aClear">Svuota</button><button class="btn" type="submit">Pubblica su GitHub</button></div>
+      </form>
+      <form class="panel" id="fL" hidden>
+        <h2>Nuovo rimando</h2>
+        <label for="lT">Titolo dell'articolo</label><input id="lT" required maxlength="200">
+        <label for="lU">Indirizzo (https://…)</label><input id="lU" type="url" required placeholder="https://">
+        <div class="row">
+          <div><label for="lO">Testata</label><input id="lO" required maxlength="60" list="outs" placeholder="es. Nasce, Cresce, Ignora"><datalist id="outs"><option value="Nasce, Cresce, Ignora"><option value="GameCVLT"><option value="ODG Magazine"></datalist></div>
+          <div><label for="lD">Data</label><input id="lD" type="date" required></div>
+        </div>
+        <div class="err" id="lErr"></div><div class="ok" id="lOk"></div>
+        <div class="acts"><button class="btn" type="submit">Aggiungi su GitHub</button></div>
+      </form>
+    </div>
+    <aside class="steps">
+      <h3>Come funziona</h3>
+      <ol>
+        <li>Compila il modulo e premi il pulsante arancione.</li>
+        <li>Si apre GitHub con il file già pronto: premi <b>Commit changes…</b> e poi di nuovo <b>Commit changes</b>.</li>
+        <li>Dopo circa un minuto l'articolo è online sul sito.</li>
+      </ol>
+      <p>Se GitHub apre il file vuoto (succede con testi molto lunghi), il testo è già copiato: incollalo nell'editor e fai il commit.</p>
+      <h3 style="margin-top:18px">Modificare o eliminare</h3>
+      <p><a href="https://github.com/WassupRick/WassupRick.github.io/tree/main/_posts" target="_blank" rel="noopener">I tuoi articoli</a> · <a href="https://github.com/WassupRick/WassupRick.github.io/tree/main/_data/rimandi" target="_blank" rel="noopener">I rimandi aggiunti</a><br>Apri il file, poi la matita per modificarlo o i tre puntini → Delete file.</p>
+    </aside>
+  </div>
+</div></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const REPO='https://github.com/WassupRick/WassupRick.github.io';
+try{localStorage.setItem('rr-autore','1')}catch(e){}
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+$('#aD').value=today();$('#lD').value=today();
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||'articolo';
+const q=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"';
+$('#tA').onclick=()=>{$('#fA').hidden=false;$('#fL').hidden=true;$('#tA').setAttribute('aria-pressed','true');$('#tL').setAttribute('aria-pressed','false')};
+$('#tL').onclick=()=>{$('#fA').hidden=true;$('#fL').hidden=false;$('#tL').setAttribute('aria-pressed','true');$('#tA').setAttribute('aria-pressed','false')};
+// bozza
+try{const d=JSON.parse(localStorage.getItem('rr-draft')||'null');if(d){$('#aT').value=d.t||'';$('#aE').value=d.e||'';$('#aB').value=d.b||''}}catch(e){}
+['#aT','#aE','#aB'].forEach(s=>$(s).addEventListener('input',()=>{try{localStorage.setItem('rr-draft',JSON.stringify({t:$('#aT').value,e:$('#aE').value,b:$('#aB').value}))}catch(e){}}));
+$('#aClear').onclick=()=>{['#aT','#aE','#aB'].forEach(s=>$(s).value='');try{localStorage.removeItem('rr-draft')}catch(e){}};
+async function send(path,content,okEl){
+  const base=`${REPO}/new/main?filename=${encodeURIComponent(path)}`;
+  const full=`${base}&value=${encodeURIComponent(content)}`;
+  let url=full;
+  if(full.length>7500){url=base;try{await navigator.clipboard.writeText(content);okEl.textContent='Testo copiato: incollalo nell’editor di GitHub e fai il commit.'}catch(e){okEl.textContent='Testo troppo lungo per passarlo a GitHub: copialo a mano dal modulo.'}}
+  else okEl.textContent='GitHub si è aperto in una nuova scheda: premi “Commit changes”.';
+  window.open(url,'_blank','noopener');
+}
+$('#fA').addEventListener('submit',e=>{
+  e.preventDefault();const t=$('#aT').value.trim(),d=$('#aD').value;
+  const fm=`---\ntitle: ${q(t)}\ndate: ${d} 10:00:00 +0100\nsommario: ${q($('#aE').value.trim())}\n---\n\n${$('#aB').value.trim()}\n`;
+  send(`_posts/${d}-${slug(t)}.md`,fm,$('#aOk'));
+});
+$('#fL').addEventListener('submit',e=>{
+  e.preventDefault();const u=$('#lU').value.trim();
+  if(!/^https:\/\//.test(u)){$('#lErr').textContent='L’indirizzo deve iniziare con https://';return}
+  $('#lErr').textContent='';const t=$('#lT').value.trim(),d=$('#lD').value;
+  const y=`titolo: ${q(t)}\nlink: ${q(u)}\ntestata: ${q($('#lO').value.trim())}\ndata: ${d}\n`;
+  send(`_data/rimandi/${d}-${slug(t).slice(0,50)}.yml`,y,$('#lOk'));
+});
+}
+</script>
+</body>
+</html>

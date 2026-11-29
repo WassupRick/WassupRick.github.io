@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riccardo Rizzo · videogiochi, cinema e serie tv</title>
+<meta name="description" content="Videogiochi, cinema e serie tv con un nuovo punto di vista. Gli articoli di Riccardo Rizzo per Nasce, Cresce, Ignora, GameCVLT e ODG Magazine.">
+<meta property="og:title" content="Riccardo Rizzo">
+<meta property="og:description" content="Videogiochi, cinema e serie tv con un nuovo punto di vista.">
+<meta property="og:image" content="https://wassuprick.github.io/assets/photo.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="#top">Riccardo Rizzo</a>
+  <div class="links"><a href="#sul-sito" id="navPosts" hidden>Articoli</a><a href="#testate">Testate</a><a href="#archivio">Archivio</a></div>
+  <a class="btn" href="scrivi/" id="navWrite" hidden>Scrivi</a>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1 class="mark"><small>riccardo</small><span>rizzo</span></h1>
+      <h2>Videogiochi, cinema e serie tv <em>con un nuovo punto di vista</em></h2>
+      <p>Da sempre appassionato di videogiochi, con l’università ho iniziato a esplorare il medium in tutte le sue forme, riflettendo sulle sue potenzialità artistiche e sociali. Sono convinto che il videogioco non è solo un mezzo di intrattenimento, ma è anche tanto altro. Su queste pagine il mio obiettivo è trasmettere quel qualcosa in più, raccontarlo e analizzarlo.</p>
+      <a class="btn" href="#archivio">Vai all'archivio</a>
+      <div class="social">
+        <a class="soc" href="https://www.instagram.com/wassup_rick/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram · @Wassup_Rick</a>
+        <a class="soc" href="https://www.tiktok.com/@wassup_rick" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></svg>TikTok · @Wassup_Rick</a>
+      </div>
+    </div>
+    <div class="art">
+      <svg class="shapes" viewBox="0 0 500 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#2c2870"><path d="M40 120a90 90 0 0 1 180 0Z"/><circle cx="430" cy="90" r="46"/><path d="M330 470a80 80 0 0 0 160 0Z"/><rect x="20" y="380" width="110" height="110" rx="55" transform="rotate(20 75 435)"/><path d="M420 250l40 40-40 40-40-40Z"/></g></svg>
+      <figure class="portrait" style="margin:0"><img src="assets/photo.jpg" alt="Riccardo Rizzo con il microfono in mano durante un incontro" width="720" height="1202"></figure>
+      <a class="sticker" href="https://www.instagram.com/wassup_rick/" target="_blank" rel="noopener">Seguimi<br><span class="h">@wassup_rick</span></a>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q 37.5 5 75 30 T 150 30 T 225 30 T 300 30 T 375 30 T 450 30 T 525 30 T 600 30 T 675 30 T 750 30 T 825 30 T 900 30 T 975 30 T 1050 30 T 1125 30 T 1200 30 V60 H0Z" fill="#fdf3d4" stroke="none" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+</header>
+
+<main>
+<section class="band" id="sul-sito" hidden>
+  <div class="wrap">
+    <div class="sec-h"><h2>Pubblicati qui</h2></div>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<section class="band" id="testate">
+  <div class="wrap">
+    <div class="sec-h"><h2>Dove scrivo</h2></div>
+    <div class="lede" id="outlets"></div>
+  </div>
+</section>
+
+<section class="band" id="archivio">
+  <div class="wrap">
+    <div class="sec-h"><h2>Archivio</h2></div>
+    <div class="tools"><input class="search" id="q" type="search" placeholder="Cerca tra gli articoli…" aria-label="Cerca tra gli articoli"><span class="count" id="count"></span></div>
+    <div class="chips" id="years" role="group" aria-label="Filtra per anno"></div>
+    <ul class="list" id="list"><li>Caricamento…</li></ul>
+    <div class="more"><button class="btn c" id="more" hidden>Mostra altri</button></div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap"><span>© Riccardo Rizzo · <a href="https://www.instagram.com/wassup_rick/">Instagram</a> · <a href="https://www.tiktok.com/@wassup_rick">TikTok</a></span><span id="foot"></span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const fmt=d=>{const[y,m,g]=(d||'').split('-');return y?`${+g} ${MESI[+m-1]} ${y}`:''};
+const OUT={nci:{n:'Nasce, Cresce, Ignora',url:'https://nascecresceignora.it/author/rickrizzo/',d:'Videogiochi, cinema e serie tv: recensioni, approfondimenti e notizie.'},gc:{n:'GameCVLT',url:'https://gamecvlt.it/approfondimenti/',d:'Approfondimenti sul videogioco come linguaggio: guerra, lutto, critica sociale.'},odg:{n:'ODG Magazine',url:'https://www.odgmagazine.com',d:'Saggi e rubriche sul cinema, dai grandi autori alle visioni di periferia.'}};
+const ICON={
+nci:'<rect x="10" y="30" width="56" height="40" rx="6" fill="#fffaea" stroke="#1b1850" stroke-width="3"/><path d="M28 30l-8-12M48 30l8-12" stroke="#1b1850" stroke-width="3"/><path d="M18 40h40v8H18z" fill="#1b1850"/><path d="M18 40l6 8M30 40l6 8M42 40l6 8" stroke="#fffaea" stroke-width="2.5"/><rect x="44" y="58" width="46" height="24" rx="12" fill="#f4552b" stroke="#1b1850" stroke-width="3"/><path d="M56 64v12M50 70h12" stroke="#1b1850" stroke-width="3"/><circle cx="78" cy="66" r="2.6" fill="#1b1850"/><circle cx="82" cy="73" r="2.6" fill="#1b1850"/>',
+gc:'<path d="M18 40c0-8 6-12 14-12h36c8 0 14 4 14 12l4 22c1 8-8 12-13 6l-7-8H34l-7 8c-5 6-14 2-13-6Z" fill="#1d6b5e" stroke="#1b1850" stroke-width="3" stroke-linejoin="round"/><path d="M34 38v14M27 45h14" stroke="#fffaea" stroke-width="4"/><circle cx="62" cy="40" r="4" fill="#fffaea"/><circle cx="70" cy="48" r="4" fill="#fffaea"/>',
+odg:'<circle cx="44" cy="46" r="28" fill="#fffaea" stroke="#1b1850" stroke-width="3"/><circle cx="44" cy="46" r="5" fill="#1b1850"/><circle cx="44" cy="30" r="7" fill="#f4552b" stroke="#1b1850" stroke-width="2.5"/><circle cx="44" cy="62" r="7" fill="#f4552b" stroke="#1b1850" stroke-width="2.5"/><circle cx="28" cy="46" r="7" fill="#f4552b" stroke="#1b1850" stroke-width="2.5"/><circle cx="60" cy="46" r="7" fill="#f4552b" stroke="#1b1850" stroke-width="2.5"/><path d="M58 70c10 6 22 6 32 0" fill="none" stroke="#1b1850" stroke-width="3"/>'};
+
+let base=[],extra=[],posts=[];
+const st={q:'',outlet:'all',year:'all',shown:50};
+try{if(localStorage.getItem('rr-autore')==='1')$('#navWrite').hidden=false}catch(e){}
+
+const keyOf=o=>{const k=Object.entries(OUT).find(([,v])=>norm(v.n)===norm(o));return k?k[0]:'x:'+o};
+const all=()=>base.concat(extra).sort((a,b)=>b.d.localeCompare(a.d));
+const outletName=a=>OUT[a.s]?.n||a.o||'Altro';
+function renderOutlets(){
+  const A=all(),c={};A.forEach(a=>c[a.s]=(c[a.s]||0)+1);
+  const keys=Object.keys(OUT).concat(Object.keys(c).filter(k=>!OUT[k]));
+  $('#outlets').innerHTML=keys.map(k=>{const o=OUT[k]||{n:k.slice(2),d:'Altri articoli pubblicati qui.'};const ic=ICON[k]||ICON.odg;return `<button class="card" data-o="${esc(k)}" aria-pressed="${st.outlet===k}"><div class="pic"><svg viewBox="0 0 100 100">${ic}</svg></div><h3>${esc(o.n)}</h3><p>${esc(o.d)}</p><div class="n">${c[k]||0}</div></button>`}).join('');
+  $('#foot').textContent=`${A.length} articoli in archivio`+(posts.length?` · ${posts.length} pubblicati qui`:'');
+}
+function filtered(){
+  const q=norm(st.q).trim();
+  return all().filter(a=>(st.outlet==='all'||a.s===st.outlet)&&(st.year==='all'||a.d.startsWith(st.year))&&(!q||norm(a.t+' '+outletName(a)).includes(q)));
+}
+function renderYears(){
+  const ys=[...new Set(all().map(a=>a.d.slice(0,4)))].sort().reverse();
+  $('#years').innerHTML=['all',...ys].map(y=>`<button class="chip" data-y="${y}" aria-pressed="${st.year===y}">${y==='all'?'Tutti gli anni':y}</button>`).join('');
+}
+function renderList(){
+  const F=filtered(),V=F.slice(0,st.shown);let yr='',h='';
+  V.forEach(a=>{const y=a.d.slice(0,4);if(y!==yr){yr=y;h+=`<li class="yr">${y}</li>`}
+    const safe=/^https:\/\//.test(a.u);const cls=OUT[a.s]?a.s:'';
+    h+=`<li><time datetime="${esc(a.d)}">${fmt(a.d)}</time><span>${safe?`<a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.t)}</a>`:esc(a.t)}</span><span class="tag ${cls}">${esc(outletName(a))}</span></li>`});
+  $('#list').innerHTML=h||'<li>Nessun articolo trovato. Prova con un’altra parola.</li>';
+  $('#count').textContent=`${F.length} articol${F.length===1?'o':'i'}`;
+  $('#more').hidden=F.length<=st.shown;
+  $('#more').textContent=`Mostra altri (${F.length-st.shown} rimanenti)`;
+}
+const renderArchive=()=>{renderOutlets();renderYears();renderList()};
+$('#q').addEventListener('input',e=>{st.q=e.target.value;st.shown=50;renderList()});
+$('#years').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;st.year=b.dataset.y;st.shown=50;renderYears();renderList()});
+$('#outlets').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;st.outlet=st.outlet===b.dataset.o?'all':b.dataset.o;st.shown=50;renderOutlets();renderList();$('#archivio').scrollIntoView()});
+$('#more').addEventListener('click',()=>{st.shown+=100;renderList()});
+
+const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+Promise.all([get('articles.json'),get('rimandi.json'),get('posts.json')]).then(([a,r,p])=>{
+  base=a;
+  extra=(r||[]).filter(x=>x&&x.t&&x.u&&x.d).map(x=>({d:x.d,u:x.u,t:x.t,o:x.o,s:keyOf(x.o||'Altro')}));
+  posts=(p||[]).filter(x=>x&&x.t);
+  if(posts.length){
+    $('#sul-sito').hidden=false;$('#navPosts').hidden=false;
+    $('#posts').innerHTML=posts.map(x=>`<a class="card post" href="${esc(x.u)}"><div class="pic"><time>${fmt(x.d)}</time></div><h3>${esc(x.t)}</h3><p>${esc(x.e)}</p><span class="n" style="font-size:15px;font-family:Inter">Leggi →</span></a>`).join('');
+  }
+  if(!base.length)$('#list').innerHTML='<li>Impossibile caricare l’archivio. Ricarica la pagina.</li>';
+  renderArchive();
+});
+}
+</script>
+</body>
+</html>

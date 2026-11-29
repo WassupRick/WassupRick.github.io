@@ -1,0 +1,19 @@
+title: Riccardo Rizzo
+description: Videogiochi, cinema e serie tv con un nuovo punto di vista.
+url: https://wassuprick.github.io
+lang: it
+timezone: Europe/Rome
+permalink: /articoli/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+future: true
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: articolo

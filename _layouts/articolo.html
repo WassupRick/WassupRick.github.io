@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} · Riccardo Rizzo</title>
+<meta name="description" content="{{ page.sommario | default: page.excerpt | strip_html | strip_newlines | truncate: 160 }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.sommario | default: page.excerpt | strip_html | strip_newlines | truncate: 160 }}">
+<meta property="og:type" content="article">
+<meta property="og:image" content="{{ site.url }}/assets/photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body class="art-page">
+<nav>
+  <a class="brand" href="{{ '/' | relative_url }}">Riccardo Rizzo</a>
+  <div class="links"><a href="{{ '/#sul-sito' | relative_url }}">Articoli</a><a href="{{ '/#archivio' | relative_url }}">Archivio</a></div>
+</nav>
+<header class="art-head band">
+  <div class="wrap">
+    <a class="back" href="{{ '/#sul-sito' | relative_url }}">← Tutti gli articoli</a>
+    <h1>{{ page.title }}</h1>
+    <div class="by">di Riccardo Rizzo · {% assign m = page.date | date: "%-m" | minus: 1 %}{% assign mesi = "gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre" | split: "," %}{{ page.date | date: "%-d" }} {{ mesi[m] }} {{ page.date | date: "%Y" }}</div>
+  </div>
+</header>
+<main class="band">
+  <article class="art-body">
+    {{ content }}
+    <div class="share">
+      <a class="btn" href="{{ '/' | relative_url }}">← Torna al sito</a>
+      <a class="btn w" href="https://www.instagram.com/wassup_rick/" target="_blank" rel="noopener">Instagram @wassup_rick</a>
+      <a class="btn w" href="https://www.tiktok.com/@wassup_rick" target="_blank" rel="noopener">TikTok @wassup_rick</a>
+    </div>
+  </article>
+</main>
+<footer class="band"><div class="wrap"><span>© Riccardo Rizzo</span></div></footer>
+</body>
+</html>
